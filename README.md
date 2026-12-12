@@ -1,28 +1,28 @@
-# Tech Manifer — Agency Landing Page & Razorpay Client Payment Portal
+# Tech Manifer — Static-First Next.js + Tailwind Agency & Razorpay Payment Portal
 
-A clean Next.js + MERN (`MongoDB`, `Express`, `React/Next.js`, `Node.js`) application for **Tech Manifer** offering Website Development, Mobile App Development, SEO, and Hosting & Domain services, with integrated **Razorpay** checkout exclusively for collecting verified client payments.
+Fast, zero-database landing page for **Tech Manifer** (Website Development, Mobile App Development, SEO, Hosting & Domain) with stateless **Razorpay** client checkout, ready for 1-click deployment on **Vercel** or **Render**.
 
-## Project Structure
+## Features
 
-- `src/` — Next.js App Router landing page & Razorpay client checkout UI
-- `server/` — Express + Mongoose + Razorpay API backend
-  - `server/src/config/` — Environment & MongoDB connection (with graceful in-memory fallback if MongoDB is offline)
-  - `server/src/models/` — Mongoose `Payment` and `Inquiry` schemas
-  - `server/src/services/` — Razorpay SDK order creation, HMAC-SHA256 verification & data persistence
-  - `server/src/routes/` — `/api/payments/*` and `/api/inquiries` endpoints
+- **Zero Database**: No MongoDB or external database required.
+- **Static-First Speed**: Landing page (`/`) is statically pre-rendered with Tailwind CSS.
+- **Stateless Razorpay API Routes** (`src/app/api/payments/*`):
+  - `GET /api/payments/config` — Checks Razorpay key configuration.
+  - `POST /api/payments/create-order` — Creates a Razorpay order via REST API.
+  - `POST /api/payments/verify` — Verifies HMAC-SHA256 payment signature and returns a printable receipt.
 
-## Setup
+## Deploy on Vercel or Render
 
-1. Install dependencies in root and `server`:
-   ```bash
-   npm install
-   npm --prefix server install
-   ```
-2. Configure `server/.env`:
-   - `MONGODB_URI` — Your local MongoDB or MongoDB Atlas connection string
+1. Connect `C:\Developer\TechManifer` to **Vercel** (Framework: Next.js) or **Render** (Web Service: Build `npm install && npm run build`, Start `npm start`).
+2. Add Environment Variables in Vercel/Render dashboard:
    - `RAZORPAY_KEY_ID` — Your Razorpay Key ID (`rzp_test_...` or `rzp_live_...`)
    - `RAZORPAY_KEY_SECRET` — Your Razorpay Key Secret
-3. Run both frontend (`http://localhost:3000`) and backend (`http://localhost:5000`):
-   ```bash
-   npm run dev
-   ```
+   - `NEXT_PUBLIC_AGENCY_EMAIL` — Your agency contact email
+   - `NEXT_PUBLIC_AGENCY_WHATSAPP` — WhatsApp number with country code (e.g. `919876543210`)
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```

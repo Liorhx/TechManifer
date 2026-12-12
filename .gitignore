@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Environment variables (keep .env.example)
+.env
+.env.local
+.env.*.local
+server/.env
+
+# Logs & debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript & caches
+*.tsbuildinfo
+next-env.d.ts
+
+# OS & editor files
+.DS_Store
+Thumbs.db
